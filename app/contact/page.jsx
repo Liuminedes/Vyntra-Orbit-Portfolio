@@ -13,6 +13,7 @@ import { useLang } from "@/lib/LangContext";
 import { Checkbox } from "@/components/animate-ui/components/radix/checkbox";
 import { Switch } from "@/components/animate-ui/components/radix/switch";
 import Reveal from "@/components/Reveal";
+import { findProfanity, PROFANITY_MESSAGE } from "@/lib/clean";
 
 /* ── Validación básica ── */
 const isEmail = (s = "") => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
@@ -248,12 +249,13 @@ export default function Contact() {
     if (form.phone && !/^\d{7,15}$/.test(form.phone.replace(/\D/g,""))) errs.push(c.fields.phone);
     if (form.message.trim().length < 5) errs.push(c.fields.message);
     if (errs.length) { showToast("error", c.toast.missingFields, errs.join(", ")); return; }
+    if (findProfanity(form.firstname, form.lastname, form.message)) { showToast("error", c.toast.errorTitle, PROFANITY_MESSAGE[isEn ? "en" : "es"]); return; }
     setLoading(true);
     try {
       const res  = await fetch("/api/contact", {
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({ ...form, budget: formattedBudget, service: form.service.length ? form.service.join(", ") : (isEn?"Not specified":"No especificado") }),
+        body:JSON.stringify({ ...form, lang, budget: formattedBudget, service: form.service.length ? form.service.join(", ") : (isEn?"Not specified":"No especificado") }),
       });
       const json = await res.json();
       if (res.ok && json.ok) {
