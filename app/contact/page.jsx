@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/animate-ui/components/radix/checkbox";
 import { Switch } from "@/components/animate-ui/components/radix/switch";
 import Reveal from "@/components/Reveal";
 import { findProfanity, PROFANITY_MESSAGE } from "@/lib/clean";
+import SendAnimation from "@/components/SendAnimation";
 
 /* ── Validación básica ── */
 const isEmail = (s = "") => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
@@ -230,6 +231,8 @@ export default function Contact() {
   const [budgetCurrency, setBudgetCurrency] = useState("COP");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sentName, setSentName] = useState("");
+  const [phase, setPhase] = useState(null); // null | "sending" | "sent": animación de envío
   const set = (k) => (e) => setForm(s => ({ ...s, [k]: e.target.value }));
   const toggleService = (value) => setForm(s => ({
     ...s,
@@ -251,6 +254,8 @@ export default function Contact() {
     if (errs.length) { showToast("error", c.toast.missingFields, errs.join(", ")); return; }
     if (findProfanity(form.firstname, form.lastname, form.message)) { showToast("error", c.toast.errorTitle, PROFANITY_MESSAGE[isEn ? "en" : "es"]); return; }
     setLoading(true);
+    setPhase("sending");
+    const t0 = Date.now();
     try {
       const res  = await fetch("/api/contact", {
         method:"POST",
@@ -259,15 +264,20 @@ export default function Contact() {
       });
       const json = await res.json();
       if (res.ok && json.ok) {
+        // La animación se ve completa aunque el servidor responda al instante.
+        await new Promise((r) => setTimeout(r, Math.max(0, 1900 - (Date.now() - t0))));
+        setSentName(form.firstname.trim());
+        setPhase("sent");
         setSent(true);
-        showToast("success", c.toast.successTitle, c.toast.successDetail);
         setForm({ firstname:"", lastname:"", email:"", phone:"", service:[], message:"", timeline:"", preferWhatsapp:false, urgent:false });
         setBudgetAmount("");
         setTimeout(() => setSent(false), 5000);
       } else {
+        setPhase(null);
         showToast("error", c.toast.errorTitle, json?.error || c.toast.errorRetry);
       }
     } catch {
+      setPhase(null);
       showToast("error", c.toast.errorTitle, c.toast.errorRetry);
     } finally {
       setLoading(false);
@@ -307,6 +317,41 @@ export default function Contact() {
   return (
     <>
       <Toaster position="top-right" containerStyle={{ zIndex:80 }} />
+      <AnimatePresence>
+        {phase && (
+          <motion.div
+            initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
+            onClick={() => phase === "sent" && setPhase(null)}
+            style={{ position:"fixed", inset:0, zIndex:300, display:"flex", alignItems:"center", justifyContent:"center", padding:16, background:"rgba(0,0,0,0.8)", backdropFilter:"blur(8px)" }}
+          >
+            <motion.div
+              role="status" aria-live="polite"
+              initial={{ opacity:0, scale:0.92, y:20 }} animate={{ opacity:1, scale:1, y:0 }} exit={{ opacity:0, scale:0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              style={{ width:"100%", maxWidth:460, textAlign:"center", padding:"40px 28px 32px", background:"#0c0c18", border:"1px solid rgba(139,92,246,0.2)", borderRadius:24, boxShadow:"0 0 80px rgba(139,92,246,0.15), 0 24px 64px rgba(0,0,0,0.6)" }}
+            >
+              <SendAnimation phase={phase} />
+              {phase === "sent" && (
+                <span style={{ display:"inline-block", marginTop:4, padding:"4px 12px", borderRadius:100, border:"1px solid rgba(124,255,184,0.3)", background:"rgba(124,255,184,0.1)", color:"#7CFFB8", fontFamily:"'DM Mono',monospace", fontSize:11, letterSpacing:"0.12em", textTransform:"uppercase" }}>
+                  {isEn ? "Email sent" : "Correo enviado"}
+                </span>
+              )}
+              <p style={{ fontFamily:"'Syne',sans-serif", fontSize:phase === "sent" ? 24 : 20, fontWeight:700, color:"white", margin:phase === "sent" ? "14px 0 0" : "12px 0 0" }}>
+                {phase === "sent" ? (isEn ? `Done, ${sentName}!` : `¡Listo, ${sentName}!`) : (isEn ? "Sending your message…" : "Enviando tu mensaje…")}
+              </p>
+              {phase === "sent" && (
+                <>
+                  <p style={{ fontSize:15, lineHeight:1.6, color:"rgba(232,232,240,0.6)", margin:"10px auto 0", maxWidth:340 }}>
+                    {isEn ? "We got your message and will reply within 24 hours." : "Recibimos tu mensaje y te respondemos en menos de 24 horas."}
+                  </p>
+                  <p style={{ fontSize:13, lineHeight:1.55, color:"#E4DDFF", margin:"14px auto 0", maxWidth:340, padding:"10px 14px", borderRadius:12, border:"1px solid rgba(139,92,246,0.25)", background:"rgba(139,92,246,0.1)" }}>{c.toast.successDetail}</p>
+                  <button type="button" onClick={() => setPhase(null)} className="btn-glow-solid" style={{ marginTop:24 }}>{isEn ? "Close" : "Cerrar"}</button>
+                </>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} lang={lang} />
 
       <style>{`

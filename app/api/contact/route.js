@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { findProfanity, PROFANITY_MESSAGE } from "@/lib/clean";
-import { confirmEmail, notifyEmail } from "@/lib/emails";
+import { confirmEmail, confirmText, notifyEmail, notifyText } from "@/lib/emails";
 
 // La landing de Orbix (orbix.vyntraorbit.com) envía su popup de demo a esta misma ruta.
 const ALLOWED_ORIGINS = ["https://orbix.vyntraorbit.com", "http://localhost:4128"];
@@ -64,8 +64,8 @@ export async function POST(req) {
         from:    `"Vyntra Orbit Contact" <${process.env.EMAIL_USER}>`,
         to:      destino,
         replyTo: email,
-        subject: `${isOrbix ? "[Orbix] Demo" : "[Portfolio]"} ${firstname} ${lastname}${service ? ` — ${service}` : ""}`,
-        headers: { "X-Priority":"1", "X-Mailer":"Vyntra Orbit Portfolio" },
+        subject: isOrbix ? `Nueva demo de Orbix: ${firstname} ${lastname}` : `Nuevo contacto: ${firstname} ${lastname}${service ? ` — ${service}` : ""}`,
+        text: notifyText(raw, { isOrbix, fecha }),
         html: notifyEmail(e, {
           isOrbix,
           fecha,
@@ -78,7 +78,7 @@ export async function POST(req) {
         from:    `"Vyntra Orbit" <${process.env.EMAIL_USER}>`,
         to:      email,
         subject: isOrbix ? "Recibimos tu solicitud de demo — Orbix by Vyntra Orbit" : `Recibimos tu mensaje — Vyntra Orbit`,
-        headers: { "X-Priority":"3", "X-Mailer":"Vyntra Orbit Portfolio" },
+        text: confirmText(raw, { isOrbix }),
         html: confirmEmail(e, { isOrbix, messageShort: esc(message.slice(0, 300)) + (message.length > 300 ? "..." : "") }),
       }),
 
