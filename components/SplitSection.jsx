@@ -16,18 +16,18 @@ const SplitSection = ({
   ctaLink = "/contact"
 }) => {
   return (
-    <section className="py-24 lg:py-32 overflow-hidden relative">
+    <section className="py-12 lg:py-20 overflow-hidden relative">
       {/* Background glow specific to this section */}
       <div className={`absolute top-1/2 -translate-y-1/2 ${reverse ? '-left-20' : '-right-20'} w-96 h-96 bg-accent/10 blur-[120px] rounded-full pointer-events-none`}></div>
 
       <div className="container mx-auto px-4">
-        <div className={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-16 lg:gap-24`}>
+        <div className={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 lg:gap-14`}>
           
           {/* Text Content */}
-          <div className="w-full lg:w-1/2 space-y-8">
+          <div className="w-full lg:w-1/2 space-y-6">
             <div>
               <h3 className="text-accent font-mono text-sm tracking-widest uppercase mb-4">{subtitle}</h3>
-              <h2 className="text-4xl md:text-5xl font-bold font-syne text-white leading-tight mb-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-syne text-white leading-tight tracking-tight mb-4">
                 {title}
               </h2>
               <p className="text-white/70 text-lg leading-relaxed">
@@ -57,7 +57,7 @@ const SplitSection = ({
 
           {/* Image/Mockup Content */}
           <div className="w-full lg:w-1/2">
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm group aspect-[4/3] md:aspect-auto md:h-[500px]">
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm group aspect-[4/3] md:aspect-auto md:h-[420px]">
               <div className="absolute inset-0 bg-gradient-to-tr from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
               {imagePath ? (
                  <Image 

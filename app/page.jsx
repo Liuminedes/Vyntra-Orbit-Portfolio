@@ -53,7 +53,7 @@ const LogoCard = () => (
 
 /* ── Tech Marquee ── */
 const TechMarquee = () => (
-  <div className="relative py-12 overflow-hidden border-y border-white/5 bg-black/30">
+  <div className="relative py-7 overflow-hidden border-y border-white/5 bg-black/30">
     <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#08070C] to-transparent z-10" />
     <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#08070C] to-transparent z-10" />
     <div className="flex animate-marquee whitespace-nowrap">
@@ -88,9 +88,9 @@ const HowWeWork = ({ lang }) => {
   ];
 
   return (
-    <section className="py-24 lg:py-32 relative">
+    <section className="py-12 lg:py-16 relative">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16 space-y-4">
+        <div className="text-center mb-8 space-y-3">
           <h3 className="text-accent font-mono text-sm tracking-widest uppercase">
             {lang === "es" ? "Proceso" : "Process"}
           </h3>
@@ -100,12 +100,12 @@ const HowWeWork = ({ lang }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 relative">
-          <div className="hidden md:block absolute top-12 left-[16.66%] right-[16.66%] h-px bg-gradient-to-r from-accent/0 via-accent/40 to-accent/0" />
+          <div className="hidden md:block absolute top-8 left-[16.66%] right-[16.66%] h-px bg-gradient-to-r from-accent/0 via-accent/40 to-accent/0" />
 
           {steps.map((step, idx) => (
-            <div key={idx} className="relative flex flex-col items-center text-center px-8 py-8">
-              <div className="w-24 h-24 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center mb-8 relative z-10">
-                <span className="font-syne text-3xl font-bold text-accent">{step.num}</span>
+            <div key={idx} className="relative flex flex-col items-center text-center px-6 py-2">
+              <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center mb-5 relative z-10">
+                <span className="font-syne text-2xl font-bold text-accent">{step.num}</span>
               </div>
               <h3 className="text-xl font-bold font-syne text-white mb-3">{step.title}</h3>
               <p className="text-white/50 text-sm leading-relaxed max-w-xs">{step.desc}</p>
@@ -163,9 +163,9 @@ const CasesSection = ({ lang }) => {
   ];
 
   return (
-    <section className="py-20 lg:py-32 relative z-10">
+    <section className="py-12 lg:py-20 relative z-10">
       <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
+        <div className="max-w-3xl mx-auto text-center mb-10 space-y-3">
           <h3 className="text-accent font-mono text-sm tracking-widest uppercase">
             {lang === "es" ? "Casos Reales" : "Real Cases"}
           </h3>
@@ -233,7 +233,7 @@ const CasesSection = ({ lang }) => {
 
 /* ── Direct contact — solo operator as advantage ── */
 const DirectContactSection = ({ lang, t }) => (
-  <section className="py-20 lg:py-28 relative z-10">
+  <section className="py-10 lg:py-14 relative z-10">
     <div className="container mx-auto px-4">
       <div className="vo-surface grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-10 items-center" style={{ padding: "clamp(32px,4vw,56px)" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -273,7 +273,7 @@ const DirectContactSection = ({ lang, t }) => (
 
 /* ── Switch providers CTA ── */
 const SwitchCtaSection = ({ t }) => (
-  <section className="py-14 lg:py-16 relative z-10">
+  <section className="py-8 lg:py-10 relative z-10">
     <div className="container mx-auto px-4">
       <div
         className="vo-card"
@@ -307,12 +307,12 @@ const SwitchCtaSection = ({ t }) => (
 
 /* ── Final CTA ── */
 const FinalCTA = ({ lang }) => (
-  <section className="relative py-24 lg:py-32 overflow-hidden">
+  <section className="relative py-14 lg:py-20 overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/5 to-transparent pointer-events-none" />
     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 blur-[150px] rounded-full pointer-events-none" />
 
     <div className="container mx-auto px-4 relative z-10">
-      <div className="max-w-4xl mx-auto text-center space-y-8">
+      <div className="max-w-4xl mx-auto text-center space-y-6">
         <h2 className="text-4xl md:text-6xl font-bold font-syne text-white leading-tight">
           {lang === "es"
             ? "¿Listo para transformar tu operación digital?"
@@ -415,7 +415,7 @@ export default function Home() {
       `}</style>
 
       {/* ── HERO SECTION — the one orchestrated motion moment ── */}
-      <section className="relative min-h-[calc(100vh-80px)] flex items-center justify-center py-20 overflow-hidden">
+      <section className="relative min-h-[calc(100svh-80px)] lg:min-h-0 flex items-center justify-center py-12 lg:py-16 overflow-hidden">
         <StarsBackground
           starColor="#C4B5FD"
           factor={0.02}
@@ -490,6 +490,9 @@ export default function Home() {
         />
       </Reveal>
 
+      {/* ── CASES / TRUST ── */}
+      <Reveal><CasesSection lang={lang} /></Reveal>
+
       {/* ── SPLIT: ENTERPRISE MANAGEMENT SYSTEMS ── */}
       <Reveal>
         <SplitSection
@@ -525,9 +528,6 @@ export default function Home() {
       <div className="relative border-y border-white/5 bg-black/30">
         <Reveal><HowWeWork lang={lang} /></Reveal>
       </div>
-
-      {/* ── CASES / TRUST ── */}
-      <Reveal><CasesSection lang={lang} /></Reveal>
 
       {/* ── DIRECT CONTACT ── */}
       <Reveal><DirectContactSection lang={lang} t={t} /></Reveal>
