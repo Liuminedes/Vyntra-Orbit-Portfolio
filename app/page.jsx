@@ -178,7 +178,7 @@ const ProductsSection = ({ lang }) => {
             </div>
           </div>
           <a href={ORBIX_URL} target="_blank" rel="noopener" className="block">
-            <ShotFrame src="/assets/work/orbix.webp" alt={es ? "Orbix: bandeja de conversaciones con el agente IA respondiendo" : "Orbix: conversations inbox with the AI agent replying"} width={1440} height={900} caption={es ? "Orbix · Conversaciones · Datos de ejemplo" : "Orbix · Conversations · Sample data"} />
+            <ShotFrame src="/assets/work/orbix-clinica.webp" alt={es ? "Orbix para clínicas: citas de hoy, confirmadas, conversaciones de la semana y pacientes en seguimiento" : "Orbix for clinics: today's appointments, confirmations, weekly conversations and patients in follow-up"} width={2400} height={1478} caption={es ? "Orbix · Clínicas · Datos de prueba" : "Orbix · Clinics · Test data"} />
           </a>
         </div>
 
@@ -495,7 +495,7 @@ export default function Home() {
             ? "Centraliza toda tu operación en un solo ecosistema digital. Construimos plataformas que gestionan inventarios, ventas, comisiones y relaciones con clientes — adaptadas exactamente a cómo funciona tu negocio."
             : "Centralize your entire operation into a single digital ecosystem. We build platforms that manage inventory, sales, commissions, and client relationships — tailored exactly to how your business works."}
           features={splitFeaturesSaaS}
-          image={{ src: "/assets/work/revvo-inventario.webp", width: 2400, height: 1204, alt: lang === "es" ? "Revvo: inventario de vehículos con su estado, disponible o reservado" : "Revvo: vehicle inventory with each status, available or reserved", caption: lang === "es" ? "Revvo · Inventario · Datos de prueba" : "Revvo · Inventory · Test data" }}
+          image={{ src: "/assets/work/revvo-inventario.webp", width: 2400, height: 1318, alt: lang === "es" ? "Revvo: inventario de vehículos con su estado, disponible o reservado" : "Revvo: vehicle inventory with each status, available or reserved", caption: lang === "es" ? "Revvo · Inventario · Datos de prueba" : "Revvo · Inventory · Test data" }}
           ctaText={lang === "es" ? "Conocer Revvo" : "Discover Revvo"}
           ctaLink="https://revvo.vyntraorbit.com"
         />
@@ -510,7 +510,7 @@ export default function Home() {
             ? "Un agente con IA que conoce tu negocio, responde a tus clientes en segundos, presenta tus productos y deja citas y ventas listas. Así funciona Orbix, nuestro CRM para WhatsApp."
             : "An AI agent that knows your business, answers customers in seconds, presents your products and leaves appointments and sales ready. That's Orbix, our CRM for WhatsApp."}
           features={splitFeaturesAI}
-          image={{ src: "/assets/work/orbix-agente.webp", width: 2880, height: 1800, alt: lang === "es" ? "Orbix: panel del agente IA con chats atendidos, lo que sabe de tu negocio y preguntas pendientes" : "Orbix: AI agent panel with handled chats, what it knows about your business and pending questions", caption: lang === "es" ? "Orbix · Agente IA · Datos de ejemplo" : "Orbix · AI agent · Sample data" }}
+          image={{ src: "/assets/work/orbix-concesionario.webp", width: 2400, height: 1478, alt: lang === "es" ? "Orbix para concesionarios: el asesor IA responde por WhatsApp con precio y kilometraje, y pasa el chat a un asesor" : "Orbix for dealerships: the AI advisor answers on WhatsApp with price and mileage, then hands the chat to a salesperson", caption: lang === "es" ? "Orbix · Concesionarios · Datos de prueba" : "Orbix · Dealerships · Test data" }}
           reverse={true}
           ctaText={lang === "es" ? "Conocer Orbix" : "Discover Orbix"}
           ctaLink={ORBIX_URL}
