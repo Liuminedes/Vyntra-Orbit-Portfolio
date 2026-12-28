@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import ShotFrame from "@/components/ShotFrame";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const SplitSection = ({ 
@@ -9,8 +9,7 @@ const SplitSection = ({
   subtitle, 
   description, 
   features = [], 
-  imagePath, 
-  imageAlt, 
+  image,
   reverse = false,
   ctaText = "Ver más",
   ctaLink = "/contact"
@@ -55,36 +54,9 @@ const SplitSection = ({
             </Link>
           </div>
 
-          {/* Image/Mockup Content */}
+          {/* Captura real con marco de ventana */}
           <div className="w-full lg:w-1/2">
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm group aspect-[4/3] md:aspect-auto md:h-[420px]">
-              <div className="absolute inset-0 bg-gradient-to-tr from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
-              {imagePath ? (
-                 <Image 
-                   src={imagePath}
-                   alt={imageAlt || title}
-                   fill
-                   sizes="(max-width: 768px) 100vw, 50vw"
-                   priority={true}
-                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                 />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-white/20">
-                  <span className="font-mono">Mockup Area</span>
-                </div>
-              )}
-              
-              {/* Glass UI Element decoration */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
-                <div className="flex items-center justify-between">
-                   <div className="flex items-center gap-3">
-                     <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
-                     <span className="text-sm font-mono text-white/80">System Online</span>
-                   </div>
-                   <span className="text-xs text-white/50">Performance: 99.9%</span>
-                </div>
-              </div>
-            </div>
+            {image && <ShotFrame {...image} />}
           </div>
 
         </div>

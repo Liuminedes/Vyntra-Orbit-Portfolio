@@ -9,6 +9,7 @@ import { FaHandHoldingDollar } from "react-icons/fa6";
 import { useLang } from "@/lib/LangContext";
 import BentoGrid from "@/components/BentoGrid";
 import SplitSection from "@/components/SplitSection";
+import ShotFrame from "@/components/ShotFrame";
 import Reveal from "@/components/Reveal";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
 import {
@@ -118,21 +119,11 @@ const HowWeWork = ({ lang }) => {
   );
 };
 
-/* Isotipo de Revvo (marca-revvo): velocímetro con el satélite de la familia Orbix. */
-const RevvoMark = ({ size = 24 }) => (
-  <svg viewBox="0 0 120 120" width={size + 6} height={size + 6} aria-hidden="true">
-    <path d="M33.1 86.9 A38 38 0 1 1 86.9 86.9" fill="none" stroke="#F97316" strokeWidth="9" strokeLinecap="round" />
-    <line x1="60" y1="60" x2="79" y2="41" stroke="#FDBA74" strokeWidth="8" strokeLinecap="round" />
-    <circle cx="60" cy="60" r="10" fill="#FDBA74" />
-    <circle cx="86.9" cy="86.9" r="9" fill="#00D4FF" stroke="#08070C" strokeWidth="4" />
-  </svg>
-);
-
 /* ── Productos propios: Orbix destacado + suite con su estado real ── */
 const ProductsSection = ({ lang }) => {
   const es = lang === "es";
   const products = [
-    { name: "Revvo", icon: RevvoMark, color: "#FB923C", ready: true, url: "https://revvo.vyntraorbit.com",
+    { name: "Revvo", appIcon: "/assets/revvo-icon.png", color: "#FB923C", ready: true, url: "https://revvo.vyntraorbit.com",
       line: es ? "Vitrina web de vehículos, inventario con estados y CRM de interesados para concesionarios y compraventas." : "Vehicle web showroom, inventory with statuses and a lead CRM for dealerships.",
       focus: es ? "Concesionarios" : "Car dealerships" },
     { name: "SyncDealer", icon: FaHandHoldingDollar, color: "#C4B5FD", ready: true,
@@ -186,8 +177,8 @@ const ProductsSection = ({ lang }) => {
               </Link>
             </div>
           </div>
-          <a href={ORBIX_URL} target="_blank" rel="noopener" className="block rounded-[18px] overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(124,58,237,0.25)]">
-            <Image src="/assets/work/orbix.webp" alt={es ? "Orbix: bandeja de conversaciones con el agente IA respondiendo" : "Orbix: conversations inbox with the AI agent replying"} width={1440} height={900} sizes="(max-width: 1024px) 100vw, 55vw" className="w-full h-auto" />
+          <a href={ORBIX_URL} target="_blank" rel="noopener" className="block">
+            <ShotFrame src="/assets/work/orbix.webp" alt={es ? "Orbix: bandeja de conversaciones con el agente IA respondiendo" : "Orbix: conversations inbox with the AI agent replying"} width={1440} height={900} caption={es ? "Orbix · Conversaciones · Datos de ejemplo" : "Orbix · Conversations · Sample data"} />
           </a>
         </div>
 
@@ -198,9 +189,13 @@ const ProductsSection = ({ lang }) => {
               <motion.div key={c.name} className="vo-card" whileHover={{ scale: 1.03, y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 style={{ padding: "clamp(22px,2vw,30px)", display: "flex", flexDirection: "column", gap: 16 }}>
                 <div className="flex items-center justify-between">
-                  <div style={{ width: 48, height: 48, borderRadius: "50%", background: `${c.color}14`, border: `1px solid ${c.color}55`, display: "flex", alignItems: "center", justifyContent: "center", color: c.color }}>
-                    <Icon size={21} />
-                  </div>
+                  {c.appIcon ? (
+                    <Image src={c.appIcon} alt="" width={48} height={48} aria-hidden="true" className="rounded-[12px]" />
+                  ) : (
+                    <div style={{ width: 48, height: 48, borderRadius: "50%", background: `${c.color}14`, border: `1px solid ${c.color}55`, display: "flex", alignItems: "center", justifyContent: "center", color: c.color }}>
+                      <Icon size={21} />
+                    </div>
+                  )}
                   <span className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full" style={c.ready ? { color: "#4ADE80", background: "rgba(74,222,128,0.1)" } : { color: "rgba(255,255,255,0.5)", background: "rgba(255,255,255,0.06)" }}>
                     {c.ready ? (es ? "Disponible" : "Available") : (es ? "Próximamente" : "Coming soon")}
                   </span>
@@ -500,9 +495,9 @@ export default function Home() {
             ? "Centraliza toda tu operación en un solo ecosistema digital. Construimos plataformas que gestionan inventarios, ventas, comisiones y relaciones con clientes — adaptadas exactamente a cómo funciona tu negocio."
             : "Centralize your entire operation into a single digital ecosystem. We build platforms that manage inventory, sales, commissions, and client relationships — tailored exactly to how your business works."}
           features={splitFeaturesSaaS}
-          imagePath="/assets/work/drivesync.png"
-          ctaText={lang === "es" ? "Solicitar Demo" : "Request Demo"}
-          ctaLink="/contact"
+          image={{ src: "/assets/work/revvo-inventario.webp", width: 2400, height: 1204, alt: lang === "es" ? "Revvo: inventario de vehículos con su estado, disponible o reservado" : "Revvo: vehicle inventory with each status, available or reserved", caption: lang === "es" ? "Revvo · Inventario · Datos de prueba" : "Revvo · Inventory · Test data" }}
+          ctaText={lang === "es" ? "Conocer Revvo" : "Discover Revvo"}
+          ctaLink="https://revvo.vyntraorbit.com"
         />
       </Reveal>
 
@@ -515,7 +510,7 @@ export default function Home() {
             ? "Un agente con IA que conoce tu negocio, responde a tus clientes en segundos, presenta tus productos y deja citas y ventas listas. Así funciona Orbix, nuestro CRM para WhatsApp."
             : "An AI agent that knows your business, answers customers in seconds, presents your products and leaves appointments and sales ready. That's Orbix, our CRM for WhatsApp."}
           features={splitFeaturesAI}
-          imagePath="/assets/work/orbix.webp"
+          image={{ src: "/assets/work/orbix-agente.webp", width: 2880, height: 1800, alt: lang === "es" ? "Orbix: panel del agente IA con chats atendidos, lo que sabe de tu negocio y preguntas pendientes" : "Orbix: AI agent panel with handled chats, what it knows about your business and pending questions", caption: lang === "es" ? "Orbix · Agente IA · Datos de ejemplo" : "Orbix · AI agent · Sample data" }}
           reverse={true}
           ctaText={lang === "es" ? "Conocer Orbix" : "Discover Orbix"}
           ctaLink={ORBIX_URL}
