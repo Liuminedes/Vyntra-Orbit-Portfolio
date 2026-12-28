@@ -110,7 +110,7 @@ const JSON_LD = {
         name: "Productos y servicios",
         itemListElement: [
           { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "Orbix", applicationCategory: "BusinessApplication", url: "https://orbix.vyntraorbit.com", description: "CRM con agente de IA que responde en WhatsApp, Instagram y Messenger, agenda citas y envía links de pago." } },
-          { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "DriveSync", applicationCategory: "BusinessApplication", description: "Vitrina web de vehículos y CRM de interesados para concesionarios." } },
+          { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "Revvo", applicationCategory: "BusinessApplication", url: "https://revvo.vyntraorbit.com", description: "Catálogo web de vehículos y CRM de interesados para concesionarios." } },
           { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "SyncDealer", applicationCategory: "BusinessApplication", description: "Comisiones y nómina de asesores para concesionarios multimarca." } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desarrollo de software a la medida" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Diseño de páginas web y tiendas en línea" } },

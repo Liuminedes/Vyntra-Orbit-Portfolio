@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Productos y casos: Orbix, DriveSync, SyncDealer y más",
+  title: "Productos y casos: Orbix, Revvo, SyncDealer y más",
   description:
-    "Conoce Orbix, el CRM con IA para WhatsApp; DriveSync, la vitrina para concesionarios; SyncDealer, comisiones de asesores; y los proyectos que hemos construido para negocios en Colombia.",
+    "Conoce Orbix, el CRM con IA para WhatsApp; Revvo, la vitrina para concesionarios; SyncDealer, comisiones de asesores; y los proyectos que hemos construido para negocios en Colombia.",
   alternates: { canonical: "/work" },
 };
 

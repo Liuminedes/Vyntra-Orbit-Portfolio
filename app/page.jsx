@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { FiArrowRight, FiPhone, FiRefreshCw } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { GiMapleLeaf } from "react-icons/gi";
-import { FaCar, FaHandHoldingDollar } from "react-icons/fa6";
+import { FaHandHoldingDollar } from "react-icons/fa6";
 import { useLang } from "@/lib/LangContext";
 import BentoGrid from "@/components/BentoGrid";
 import SplitSection from "@/components/SplitSection";
@@ -118,11 +118,21 @@ const HowWeWork = ({ lang }) => {
   );
 };
 
+/* Isotipo de Revvo (marca-revvo): velocímetro con el satélite de la familia Orbix. */
+const RevvoMark = ({ size = 24 }) => (
+  <svg viewBox="0 0 120 120" width={size + 6} height={size + 6} aria-hidden="true">
+    <path d="M33.1 86.9 A38 38 0 1 1 86.9 86.9" fill="none" stroke="#F97316" strokeWidth="9" strokeLinecap="round" />
+    <line x1="60" y1="60" x2="79" y2="41" stroke="#FDBA74" strokeWidth="8" strokeLinecap="round" />
+    <circle cx="60" cy="60" r="10" fill="#FDBA74" />
+    <circle cx="86.9" cy="86.9" r="9" fill="#00D4FF" stroke="#08070C" strokeWidth="4" />
+  </svg>
+);
+
 /* ── Productos propios: Orbix destacado + suite con su estado real ── */
 const ProductsSection = ({ lang }) => {
   const es = lang === "es";
   const products = [
-    { name: "DriveSync", icon: FaCar, color: "#FB923C", ready: true,
+    { name: "Revvo", icon: RevvoMark, color: "#FB923C", ready: true, url: "https://revvo.vyntraorbit.com",
       line: es ? "Vitrina web de vehículos, inventario con estados y CRM de interesados para concesionarios y compraventas." : "Vehicle web showroom, inventory with statuses and a lead CRM for dealerships.",
       focus: es ? "Concesionarios" : "Car dealerships" },
     { name: "SyncDealer", icon: FaHandHoldingDollar, color: "#C4B5FD", ready: true,
@@ -199,7 +209,11 @@ const ProductsSection = ({ lang }) => {
                 <p className="text-white/60 text-sm leading-relaxed flex-1">{c.line}</p>
                 <div className="flex items-center justify-between pt-4 border-t border-white/5">
                   <span className="vo-label" style={{ textTransform: "none", letterSpacing: "0.03em", color: c.color }}>{c.focus}</span>
-                  {c.ready && (
+                  {c.url ? (
+                    <a href={c.url} target="_blank" rel="noopener" className="text-sm font-semibold text-white/80 hover:text-white flex items-center gap-1 whitespace-nowrap shrink-0">
+                      {es ? "Ver" : "See"} {c.name} <FiArrowRight size={14} />
+                    </a>
+                  ) : c.ready && (
                     <Link href="/contact" className="text-sm font-semibold text-white/80 hover:text-white flex items-center gap-1 whitespace-nowrap shrink-0">
                       {es ? "Pedir demo" : "Request demo"} <FiArrowRight size={14} />
                     </Link>

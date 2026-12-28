@@ -2,8 +2,8 @@ import nodemailer from "nodemailer";
 import { findProfanity, PROFANITY_MESSAGE } from "@/lib/clean";
 import { confirmEmail, confirmText, notifyEmail, notifyText } from "@/lib/emails";
 
-// La landing de Orbix (orbix.vyntraorbit.com) envía su popup de demo a esta misma ruta.
-const ALLOWED_ORIGINS = ["https://orbix.vyntraorbit.com", "http://localhost:4128"];
+// Las landings de Orbix y Revvo (*.vyntraorbit.com) envían su popup de demo a esta misma ruta.
+const ALLOWED_ORIGINS = ["https://orbix.vyntraorbit.com", "https://revvo.vyntraorbit.com", "http://localhost:4128", "http://localhost:4132"];
 const cors = (req) => {
   const origin = req.headers.get("origin");
   return ALLOWED_ORIGINS.includes(origin)
