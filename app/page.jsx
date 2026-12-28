@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { FiArrowRight, FiPhone, FiRefreshCw } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { GiMapleLeaf } from "react-icons/gi";
-import { FaTooth, FaCar, FaHandHoldingDollar } from "react-icons/fa6";
+import { FaCar, FaHandHoldingDollar } from "react-icons/fa6";
 import { useLang } from "@/lib/LangContext";
 import BentoGrid from "@/components/BentoGrid";
 import SplitSection from "@/components/SplitSection";
@@ -17,10 +17,11 @@ import {
   FlipButtonBack,
 } from "@/components/animate-ui/components/buttons/flip";
 
-const techStack = [
-  "Next.js", "React", "Angular", "Laravel", "Node.js", "TypeScript", "PostgreSQL",
-  "Tailwind CSS", "n8n", "Baileys", "OpenAI", "WhatsApp API", "Vercel", "Firebase",
-];
+const industries = {
+  es: ["Clínicas", "Consultorios odontológicos", "Medicina estética", "Concesionarios", "Compraventas de carros", "Tiendas", "E-commerce", "Restaurantes", "Negocios de servicios"],
+  en: ["Clinics", "Dental practices", "Aesthetic medicine", "Car dealerships", "Used-car lots", "Retail stores", "E-commerce", "Restaurants", "Service businesses"],
+};
+const ORBIX_URL = "https://orbix.vyntraorbit.com";
 
 /* ── Logo card ── */
 const LogoCard = () => (
@@ -45,19 +46,19 @@ const LogoCard = () => (
     <div style={{ position: "absolute", bottom: "-12px", left: "50%", transform: "translateX(-50%)", background: "rgba(8,7,12,0.9)", border: "1px solid rgba(139,92,246,0.35)", borderRadius: 100, padding: "5px 14px", display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap", backdropFilter: "blur(12px)" }}>
       <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#00ff88", animation: "pulse-wip 2s infinite" }} />
       <span style={{ fontFamily: "'DM Mono',monospace", fontSize: "clamp(8px,0.6vw,10px)", letterSpacing: "0.15em", color: "rgba(232,232,240,0.6)", textTransform: "uppercase" }}>
-        Enterprise Architecture
+        Software · IA · Web
       </span>
     </div>
   </div>
 );
 
 /* ── Tech Marquee ── */
-const TechMarquee = () => (
+const TechMarquee = ({ lang }) => (
   <div className="relative py-7 overflow-hidden border-y border-white/5 bg-black/30">
     <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#08070C] to-transparent z-10" />
     <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#08070C] to-transparent z-10" />
     <div className="flex animate-marquee whitespace-nowrap">
-      {[...techStack, ...techStack].map((tech, i) => (
+      {[...industries[lang], ...industries[lang]].map((tech, i) => (
         <span key={i} className="mx-6 text-sm font-mono text-white/30 uppercase tracking-widest flex items-center gap-3 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
           {tech}
@@ -117,110 +118,92 @@ const HowWeWork = ({ lang }) => {
   );
 };
 
-/* ── Cases / Trust cards (real products, review slot ready) ── */
-const CasesSection = ({ lang }) => {
-  const cases = [
-    {
-      name: "IvyOS",
-      icon: GiMapleLeaf,
-      color: "#4ADE80",
-      line: lang === "es"
-        ? "En uso diario para inventario y caja de negocios físicos — control de stock, turnos y proveedores sin hojas de cálculo."
-        : "In daily use for physical-business inventory and register — stock, shifts, and suppliers with no spreadsheets.",
-      focus: lang === "es" ? "Inventario & Punto de Venta" : "Inventory & Point of Sale",
-      stack: "Next.js · PostgreSQL · Node.js",
-    },
-    {
-      name: "Clinova",
-      icon: FaTooth,
-      color: "#38BDF8",
-      line: lang === "es"
-        ? "SaaS de gestión clínica operando con citas, historia clínica y facturación para consultorios reales."
-        : "Clinical management SaaS running appointments, medical history, and billing for real practices.",
-      focus: lang === "es" ? "Historia Clínica & Citas" : "Medical Records & Scheduling",
-      stack: "React · Node.js · PostgreSQL",
-    },
-    {
-      name: "DriveSync",
-      icon: FaCar,
-      color: "#FB923C",
-      line: lang === "es"
-        ? "Catálogo público y CRM de leads para inventario vehicular, integrado con WhatsApp para respuesta inmediata."
-        : "Public catalog and lead CRM for vehicle inventory, integrated with WhatsApp for instant response.",
-      focus: lang === "es" ? "Catálogo & CRM de Leads" : "Catalog & Lead CRM",
-      stack: "Next.js · WhatsApp API · Firebase",
-    },
-    {
-      name: "SyncDealer",
-      icon: FaHandHoldingDollar,
-      color: "#C4B5FD",
-      line: lang === "es"
-        ? "Gestión de comisiones y nómina para concesionarios multimarca, con ranking de asesores y recibos en PDF."
-        : "Commission and payroll management for multi-brand dealerships, with advisor rankings and PDF payslips.",
-      focus: lang === "es" ? "Comisiones & Nómina" : "Commissions & Payroll",
-      stack: "Node.js · PostgreSQL · PDF Engine",
-    },
+/* ── Productos propios: Orbix destacado + suite con su estado real ── */
+const ProductsSection = ({ lang }) => {
+  const es = lang === "es";
+  const products = [
+    { name: "DriveSync", icon: FaCar, color: "#FB923C", ready: true,
+      line: es ? "Vitrina web de vehículos, inventario con estados y CRM de interesados para concesionarios y compraventas." : "Vehicle web showroom, inventory with statuses and a lead CRM for dealerships.",
+      focus: es ? "Concesionarios" : "Car dealerships" },
+    { name: "SyncDealer", icon: FaHandHoldingDollar, color: "#C4B5FD", ready: true,
+      line: es ? "Comisiones y nómina de asesores: registra cada venta, calcula las comisiones solas y genera los recibos en PDF." : "Advisor commissions and payroll: logs every sale, calculates commissions and generates PDF payslips.",
+      focus: es ? "Concesionarios multimarca" : "Multi-brand dealerships" },
+    { name: "IvyOS", icon: GiMapleLeaf, color: "#4ADE80", ready: false,
+      line: es ? "Inventario y punto de venta para negocios físicos: stock, caja, turnos y proveedores en un solo lugar." : "Inventory and point of sale for physical businesses: stock, register, shifts and suppliers in one place.",
+      focus: es ? "Tiendas y negocios físicos" : "Stores and physical businesses" },
+    { name: "Emissary", icon: FaWhatsapp, color: "#25D366", ready: false,
+      line: es ? "Una versión más ligera de Orbix para uso personal y pequeños emprendimientos: respuestas automáticas en WhatsApp, bots y catálogo por chat." : "A lighter Orbix for personal use and small entrepreneurs: automatic WhatsApp replies, bots and chat catalog.",
+      focus: es ? "Emprendedores y uso personal" : "Entrepreneurs & personal use" },
   ];
+  const orbixPoints = es
+    ? ["Responde en segundos, también de noche y los fines de semana", "Agenda citas, cotiza y envía links de pago", "Tu equipo toma el chat cuando quiera", "Seguimiento de cada cliente, de qué anuncio llegó y en qué va"]
+    : ["Answers in seconds, also at night and on weekends", "Books appointments, quotes and sends payment links", "Your team takes over whenever it wants", "Tracks every customer, which ad they came from and where they stand"];
 
   return (
-    <section className="py-12 lg:py-20 relative z-10">
+    <section id="productos" className="py-12 lg:py-20 relative z-10 scroll-mt-24">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-10 space-y-3">
-          <h3 className="text-accent font-mono text-sm tracking-widest uppercase">
-            {lang === "es" ? "Casos Reales" : "Real Cases"}
-          </h3>
+          <h3 className="text-accent font-mono text-sm tracking-widest uppercase">{es ? "Productos propios" : "Our products"}</h3>
           <h2 className="text-3xl md:text-5xl font-bold font-syne text-white">
-            {lang === "es" ? "Productos en Uso, No Promesas" : "Products in Use, Not Promises"}
+            {es ? "Software listo para tu negocio" : "Software ready for your business"}
           </h2>
+          <p className="text-white/55 leading-relaxed">
+            {es ? "Productos que ya construimos y que adaptamos a cómo trabaja tu negocio, sin empezar desde cero." : "Products we already built and adapt to how your business works, without starting from scratch."}
+          </p>
+        </div>
+
+        {/* Orbix destacado */}
+        <div className="vo-surface grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 items-center mb-8" style={{ padding: "clamp(24px,3.5vw,48px)" }}>
+          <div className="flex flex-col gap-5">
+            <span className="vo-label" style={{ color: "#22d3ee" }}>{es ? "Producto estrella · Disponible" : "Flagship · Available"}</span>
+            <h3 className="font-syne text-3xl md:text-4xl font-bold text-white leading-tight">
+              Orbix: {es ? "el CRM con agente de IA para WhatsApp, Instagram y Messenger" : "the CRM with an AI agent for WhatsApp, Instagram and Messenger"}
+            </h3>
+            <p className="text-white/60 leading-relaxed">
+              {es ? "Tus clientes escriben y Orbix les responde al instante, con tus precios, tu inventario y tus horarios. Para clínicas, concesionarios y tiendas." : "Your customers write and Orbix answers instantly, with your prices, inventory and schedule. For clinics, dealerships and stores."}
+            </p>
+            <ul className="flex flex-col gap-2.5">
+              {orbixPoints.map((p) => (
+                <li key={p} className="flex items-start gap-2.5 text-white/75 text-sm"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />{p}</li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a href={ORBIX_URL} target="_blank" rel="noopener" className="px-7 py-3.5 bg-accent hover:bg-accent/90 text-white rounded-full font-medium flex items-center gap-2 transition-all">
+                {es ? "Ver Orbix y su demo" : "See Orbix and its demo"} <FiArrowRight />
+              </a>
+              <Link href="/contact" className="px-7 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-medium transition-all">
+                {es ? "Diagnóstico gratis" : "Free diagnosis"}
+              </Link>
+            </div>
+          </div>
+          <a href={ORBIX_URL} target="_blank" rel="noopener" className="block rounded-[18px] overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(124,58,237,0.25)]">
+            <Image src="/assets/work/orbix.webp" alt={es ? "Orbix: bandeja de conversaciones con el agente IA respondiendo" : "Orbix: conversations inbox with the AI agent replying"} width={1440} height={900} sizes="(max-width: 1024px) 100vw, 55vw" className="w-full h-auto" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {cases.map((c, i) => {
+          {products.map((c) => {
             const Icon = c.icon;
             return (
-              <motion.div
-                key={i}
-                className="vo-card"
-                whileHover={{ scale: 1.035, y: -6 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                style={{ padding: "clamp(24px,2.2vw,32px)", display: "flex", flexDirection: "column", gap: 18 }}
-              >
-                <div style={{ position: "relative", width: 52, height: 52 }}>
-                  <div
-                    style={{
-                      position: "absolute",
-                      inset: -10,
-                      borderRadius: "50%",
-                      background: `radial-gradient(circle, ${c.color}55 0%, transparent 70%)`,
-                      animation: "glow-pulse 3s ease-in-out infinite",
-                      pointerEvents: "none",
-                    }}
-                  />
-                  <div
-                    style={{
-                      position: "relative",
-                      width: 52,
-                      height: 52,
-                      borderRadius: "50%",
-                      background: `${c.color}14`,
-                      border: `1px solid ${c.color}55`,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: c.color,
-                      filter: `drop-shadow(0 0 8px ${c.color}88)`,
-                    }}
-                  >
-                    <Icon size={22} />
+              <motion.div key={c.name} className="vo-card" whileHover={{ scale: 1.03, y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                style={{ padding: "clamp(22px,2vw,30px)", display: "flex", flexDirection: "column", gap: 16 }}>
+                <div className="flex items-center justify-between">
+                  <div style={{ width: 48, height: 48, borderRadius: "50%", background: `${c.color}14`, border: `1px solid ${c.color}55`, display: "flex", alignItems: "center", justifyContent: "center", color: c.color }}>
+                    <Icon size={21} />
                   </div>
+                  <span className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full" style={c.ready ? { color: "#4ADE80", background: "rgba(74,222,128,0.1)" } : { color: "rgba(255,255,255,0.5)", background: "rgba(255,255,255,0.06)" }}>
+                    {c.ready ? (es ? "Disponible" : "Available") : (es ? "Próximamente" : "Coming soon")}
+                  </span>
                 </div>
                 <span className="font-syne text-2xl font-bold text-white">{c.name}</span>
                 <p className="text-white/60 text-sm leading-relaxed flex-1">{c.line}</p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 4, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                  <span className="vo-label" style={{ textTransform: "none", letterSpacing: "0.03em", color: c.color }}>
-                    {c.focus}
-                  </span>
-                  <span className="text-white/40 text-xs font-mono">{c.stack}</span>
+                <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                  <span className="vo-label" style={{ textTransform: "none", letterSpacing: "0.03em", color: c.color }}>{c.focus}</span>
+                  {c.ready && (
+                    <Link href="/contact" className="text-sm font-semibold text-white/80 hover:text-white flex items-center gap-1 whitespace-nowrap shrink-0">
+                      {es ? "Pedir demo" : "Request demo"} <FiArrowRight size={14} />
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             );
@@ -264,7 +247,7 @@ const DirectContactSection = ({ lang, t }) => (
           <span className="text-white/50 text-sm">
             {lang === "es" ? "Fundador & Desarrollador Full-Stack" : "Founder & Full-Stack Developer"}
           </span>
-          <span className="text-white/40 text-sm">Cali, Colombia — {lang === "es" ? "atención nacional" : "national reach"}</span>
+          <span className="text-white/40 text-sm">{lang === "es" ? "Colombia · atención en toda Latinoamérica" : "Colombia · serving all of Latin America"}</span>
         </div>
       </div>
     </div>
@@ -315,13 +298,13 @@ const FinalCTA = ({ lang }) => (
       <div className="max-w-4xl mx-auto text-center space-y-6">
         <h2 className="text-4xl md:text-6xl font-bold font-syne text-white leading-tight">
           {lang === "es"
-            ? "¿Listo para transformar tu operación digital?"
-            : "Ready to transform your digital operation?"}
+            ? "¿Cuántos clientes se te están yendo sin respuesta?"
+            : "How many customers are you losing without an answer?"}
         </h2>
         <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed">
           {lang === "es"
-            ? "Hablemos de tu próximo gran proyecto. Te mostraremos cómo nuestra tecnología puede escalar tu negocio en semanas, no meses."
-            : "Let's talk about your next big project. We'll show you how our technology can scale your business in weeks, not months."}
+            ? "Te hacemos gratis un diagnóstico de cómo atiende tu negocio por WhatsApp y su página web, y te mostramos qué mejorar. Sin compromiso."
+            : "We'll run a free diagnosis of how your business handles WhatsApp and its website, and show you what to improve. No strings attached."}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -333,7 +316,7 @@ const FinalCTA = ({ lang }) => (
             >
               <FlipButtonFront className="bg-accent text-white gap-3">
                 <FiPhone className="w-5 h-5" />
-                {lang === "es" ? "Agendar Llamada Gratis" : "Schedule Free Call"}
+                {lang === "es" ? "Pedir diagnóstico gratis" : "Get a free diagnosis"}
                 <FiArrowRight />
               </FlipButtonFront>
               <FlipButtonBack className="bg-white text-[#08070C] gap-3">
@@ -368,7 +351,7 @@ export default function Home() {
   ];
 
   const splitFeaturesAI = [
-    lang === "es" ? "Atención al cliente 24/7 sin humanos" : "24/7 customer support without humans",
+    lang === "es" ? "Atención 24/7, y tu equipo toma el control cuando quiera" : "24/7 service, and your team takes over whenever it wants",
     lang === "es" ? "Calificación automática de leads" : "Automatic lead qualification",
     lang === "es" ? "Presentación de catálogos por chat" : "Catalog presentation via chat",
     lang === "es" ? "Agendamiento inteligente de citas" : "Smart appointment scheduling",
@@ -376,30 +359,31 @@ export default function Home() {
 
   const infraItems = [
     {
-      title: lang === "es" ? "Arquitectura Serverless" : "Serverless Architecture",
-      description: lang === "es" ? "Escalabilidad elástica sin administrar servidores. Edge Computing y funciones Lambda." : "Elastic scalability without managing servers. Edge Computing and Lambda functions.",
+      title: lang === "es" ? "Siempre en línea" : "Always online",
+      description: lang === "es" ? "Tu sistema y tu página funcionan rápido en celular y computador, sin caídas cuando más clientes llegan." : "Your system and website run fast on phone and desktop, with no downtime when customers arrive.",
       icon: "server",
-      features: ["Next.js Edge", "Vercel", "Auto-Scaling"]
+      features: lang === "es" ? ["Carga rápida", "Optimizado para celular", "Hosting incluido"] : ["Fast loading", "Mobile-first", "Hosting included"],
     },
     {
-      title: lang === "es" ? "Bases de Datos Robustas" : "Robust Databases",
-      description: lang === "es" ? "Datos estructurados, seguros y con respaldos automatizados. PostgreSQL con tipado estricto." : "Structured, secure data with automated backups. PostgreSQL with strict typing.",
+      title: lang === "es" ? "Tus datos seguros" : "Your data, secure",
+      description: lang === "es" ? "Información de tus clientes protegida, con copias de seguridad y cumplimiento de la Ley 1581 de datos personales." : "Customer information protected, with backups and compliance with Colombian data law.",
       icon: "code",
-      features: ["Supabase", "Prisma ORM", "RLS Security"]
+      features: lang === "es" ? ["Copias de seguridad", "Accesos por rol", "Ley 1581"] : ["Backups", "Role-based access", "Data compliance"],
     },
     {
-      title: lang === "es" ? "Despliegue Ultrarrápido" : "Ultra-Fast Deployment",
-      description: lang === "es" ? "CI/CD automatizado. Tu código va de desarrollo a producción sin caídas." : "Automated CI/CD. Your code goes from development to production with zero downtime.",
+      title: lang === "es" ? "Entregas cada semana" : "Weekly deliveries",
+      description: lang === "es" ? "Ves avances reales cada semana y apruebas antes de que salga a producción. Sin sorpresas al final." : "You see real progress every week and approve before launch. No surprises at the end.",
       icon: "zap",
-      features: ["GitHub Actions", "Zero-Downtime", "Turbopack"]
+      features: lang === "es" ? ["Avances semanales", "Tu aprobación", "Lanzamiento sin caídas"] : ["Weekly progress", "Your approval", "Zero-downtime launch"],
     },
     {
-      title: lang === "es" ? "Soporte & SLA Crítico" : "Critical SLA & Support",
-      description: lang === "es" ? "Monitoreo 24/7 con alertas automáticas. Resolución de incidentes garantizada." : "24/7 monitoring with automated alerts. Guaranteed incident resolution.",
+      title: lang === "es" ? "Soporte 24/7" : "24/7 support",
+      description: lang === "es" ? "Monitoreo continuo y alertas automáticas. Si algo falla, lo resolvemos con prioridad." : "Continuous monitoring and automatic alerts. If something fails, we fix it with priority.",
       icon: "shield",
-      features: ["Sentry", "24/7 Uptime", "Priority Dev"]
+      features: lang === "es" ? ["Monitoreo 24/7", "Alertas automáticas", "Atención prioritaria"] : ["24/7 monitoring", "Automatic alerts", "Priority support"],
     },
   ];
+
 
   return (
     <div className="flex flex-col w-full overflow-x-hidden">
@@ -452,11 +436,11 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-4 animate-fade-up">
-                <Link href="/services" className="px-8 py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-medium transition-all group flex items-center gap-2">
+                <Link href="/contact" className="px-8 py-4 bg-accent hover:bg-accent/90 text-white rounded-full font-medium transition-all group flex items-center gap-2">
                   {t.home.heroCtaPrimary}
                   <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link href="/contact" className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-medium transition-all">
+                <Link href="/#productos" className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-medium transition-all">
                   {t.home.heroCtaSecondary}
                 </Link>
               </div>
@@ -479,7 +463,7 @@ export default function Home() {
       </section>
 
       {/* ── TECH MARQUEE ── */}
-      <Reveal><TechMarquee /></Reveal>
+      <Reveal><TechMarquee lang={lang} /></Reveal>
 
       {/* ── SOLUTIONS ECOSYSTEM ── */}
       <Reveal>
@@ -490,13 +474,13 @@ export default function Home() {
         />
       </Reveal>
 
-      {/* ── CASES / TRUST ── */}
-      <Reveal><CasesSection lang={lang} /></Reveal>
+      {/* ── PRODUCTOS ── */}
+      <Reveal><ProductsSection lang={lang} /></Reveal>
 
       {/* ── SPLIT: ENTERPRISE MANAGEMENT SYSTEMS ── */}
       <Reveal>
         <SplitSection
-          title={lang === "es" ? "Sistemas de Gestión Empresarial" : "Enterprise Management Systems"}
+          title={lang === "es" ? "Software a la medida de tu operación" : "Software built around your operation"}
           subtitle={lang === "es" ? "Software a Medida" : "Custom Software"}
           description={lang === "es"
             ? "Centraliza toda tu operación en un solo ecosistema digital. Construimos plataformas que gestionan inventarios, ventas, comisiones y relaciones con clientes — adaptadas exactamente a cómo funciona tu negocio."
@@ -514,13 +498,13 @@ export default function Home() {
           title={lang === "es" ? "Automatización Inteligente" : "Intelligent Automation"}
           subtitle={lang === "es" ? "IA & WhatsApp" : "AI & WhatsApp"}
           description={lang === "es"
-            ? "Deja que la inteligencia artificial trabaje por ti las 24 horas. Creamos agentes virtuales que entienden el contexto de tu negocio, presentan tus productos y capturan leads calificados sin que muevas un dedo."
-            : "Let artificial intelligence work for you around the clock. We create virtual agents that understand your business context, present your products, and capture qualified leads without lifting a finger."}
+            ? "Un agente con IA que conoce tu negocio, responde a tus clientes en segundos, presenta tus productos y deja citas y ventas listas. Así funciona Orbix, nuestro CRM para WhatsApp."
+            : "An AI agent that knows your business, answers customers in seconds, presents your products and leaves appointments and sales ready. That's Orbix, our CRM for WhatsApp."}
           features={splitFeaturesAI}
-          imagePath="/assets/work/emissary.png"
+          imagePath="/assets/work/orbix.webp"
           reverse={true}
-          ctaText={lang === "es" ? "Automatizar Ahora" : "Automate Now"}
-          ctaLink="/contact"
+          ctaText={lang === "es" ? "Conocer Orbix" : "Discover Orbix"}
+          ctaLink={ORBIX_URL}
         />
       </Reveal>
 

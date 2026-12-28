@@ -99,7 +99,7 @@ const CONTENT = {
   en: {
     navLabel:      "About us",
     sectionWho:    "Who we are",
-    bioPara1:      "Vyntra Orbit is a digital development studio based in Cali, Colombia, with national reach — specialized in building scalable web platforms, SaaS products, and intelligent automation systems. We combine technical precision with a results-driven mindset to deliver software that doesn't just work — it stands out.",
+    bioPara1:      "Vyntra Orbit is a digital development studio from Colombia, serving businesses across Latin America — specialized in building scalable web platforms, SaaS products, and intelligent automation systems. We combine technical precision with a results-driven mindset to deliver software that doesn't just work — it stands out.",
     bioPara2:      "Operated by Mauricio Rodriguez, a full-stack developer with 3+ years of hands-on experience, augmented by AI for architecture and execution — across automotive management systems, e-commerce platforms, corporate tools, and clinical/inventory SaaS. One person, direct decisions, enterprise-level quality.",
     sectionDo:     "What we do",
     doSubtitle:    "We design, build and launch digital products that solve real problems.",
@@ -117,7 +117,7 @@ const CONTENT = {
     available: "Available for projects",
     info: [
       { label: "Studio",     value: "Vyntra Orbit"        },
-      { label: "Based in",   value: "Cali, Colombia 🇨🇴"   },
+      { label: "Based in",   value: "Colombia · Latin America"   },
       { label: "Reach",      value: "National"            },
       { label: "Lead dev",   value: "Mauricio Rodriguez"  },
       { label: "Experience", value: "3+ years"            },
@@ -127,7 +127,7 @@ const CONTENT = {
   es: {
     navLabel:      "Sobre nosotros",
     sectionWho:    "Quiénes somos",
-    bioPara1:      "Vyntra Orbit es un estudio de desarrollo digital con sede en Cali, Colombia, y atención a nivel nacional — especializado en construir plataformas web escalables, productos SaaS y sistemas de automatización inteligente. Combinamos precisión técnica con una mentalidad orientada a resultados para entregar software que no solo funciona — sino que destaca.",
+    bioPara1:      "Vyntra Orbit es un estudio de desarrollo digital de Colombia, con atención a negocios en toda Latinoamérica — especializado en construir plataformas web escalables, productos SaaS y sistemas de automatización inteligente. Combinamos precisión técnica con una mentalidad orientada a resultados para entregar software que no solo funciona — sino que destaca.",
     bioPara2:      "Operado por Mauricio Rodriguez, desarrollador full-stack con más de 3 años de experiencia, apoyado en IA para arquitectura y ejecución — en sistemas de gestión automotriz, plataformas de e-commerce, herramientas corporativas y SaaS clínico/de inventario. Una sola persona, decisiones directas, calidad de nivel empresarial.",
     sectionDo:     "Qué hacemos",
     doSubtitle:    "Diseñamos, construimos y lanzamos productos digitales que resuelven problemas reales.",
@@ -145,7 +145,7 @@ const CONTENT = {
     available: "Disponible para proyectos",
     info: [
       { label: "Studio",      value: "Vyntra Orbit"              },
-      { label: "Sede",        value: "Cali, Colombia 🇨🇴"         },
+      { label: "Sede",        value: "Colombia · Latinoamérica"         },
       { label: "Cobertura",   value: "Nacional"                  },
       { label: "Dev líder",   value: "Mauricio Rodriguez"        },
       { label: "Experiencia", value: "3+ años"                   },

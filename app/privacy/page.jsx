@@ -12,7 +12,7 @@ const CONTENT = {
     sections: [
       {
         title: "1. Who is responsible for your data",
-        body: "Vyntra Orbit is a digital studio operated by Mauricio Rodríguez, based in Cali, Colombia. For any privacy-related question, contact vyntraorbit@gmail.com.",
+        body: "Vyntra Orbit is a digital studio operated by Mauricio Rodríguez, based in Colombia. For any privacy-related question, contact vyntraorbit@gmail.com.",
       },
       {
         title: "2. What information we collect",
@@ -54,7 +54,7 @@ const CONTENT = {
     sections: [
       {
         title: "1. Quién es responsable de tus datos",
-        body: "Vyntra Orbit es un estudio digital operado por Mauricio Rodríguez, con sede en Cali, Colombia. Para cualquier pregunta sobre privacidad, escribe a vyntraorbit@gmail.com.",
+        body: "Vyntra Orbit es un estudio digital operado por Mauricio Rodríguez, con sede en Colombia. Para cualquier pregunta sobre privacidad, escribe a vyntraorbit@gmail.com.",
       },
       {
         title: "2. Qué información recopilamos",

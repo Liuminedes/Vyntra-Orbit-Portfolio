@@ -8,7 +8,10 @@ import CustomCursor from "@/components/CustomCursor";
 import { LangProvider } from "@/lib/LangContext";
 import NoiseOverlay from "@/components/NoiseOverlay";
 
-const BASE_URL = "https://vyntra-orbit-portfolio.vercel.app";
+const BASE_URL = "https://vyntraorbit.com";
+const TITLE = "Vyntra Orbit | Software, CRM con IA para WhatsApp y páginas web para negocios en Colombia y Latinoamérica";
+const DESCRIPTION =
+  "Software e IA para que tu negocio venda más: Orbix, CRM con agente de IA que responde en WhatsApp, Instagram y Messenger; sistemas para concesionarios, inventario y páginas web. Colombia y Latinoamérica. Diagnóstico gratis.";
 
 export const metadata = {
   metadataBase: new URL(BASE_URL),
@@ -18,61 +21,50 @@ export const metadata = {
   },
 
   title: {
-    default: "Vyntra Orbit — Full-Stack Developer Studio",
+    default: TITLE,
     template: "%s | Vyntra Orbit",
   },
-  description:
-    "Vyntra Orbit es un estudio de desarrollo digital en Colombia. Construimos plataformas web, productos SaaS y sistemas de automatización. React · Node.js · MySQL. Disponible para proyectos freelance.",
+  description: DESCRIPTION,
 
   keywords: [
     "Vyntra Orbit",
-    "Vyntra",
-    "Mauricio Rodriguez",
-    "desarrollador full stack Colombia",
-    "full stack developer Colombia",
-    "desarrollo web Colombia",
-    "SaaS developer",
-    "React developer Colombia",
-    "Node.js developer",
-    "freelance developer Colombia",
-    "studio desarrollo digital",
+    "CRM con IA para WhatsApp",
+    "chatbot de WhatsApp para negocios",
+    "agente de IA para WhatsApp Colombia",
+    "software para clínicas",
+    "CRM para concesionarios",
+    "software de comisiones para concesionarios",
+    "agencia de desarrollo de software Colombia",
+    "desarrollo de software a la medida Colombia",
+    "diseño de páginas web para negocios",
+    "CRM con IA Latinoamérica",
+    "automatización de WhatsApp",
+    "Orbix",
   ],
 
-  authors: [{ name: "Mauricio Rodriguez", url: BASE_URL }],
+  authors: [{ name: "Mauricio Rodríguez", url: BASE_URL }],
   creator: "Vyntra Orbit",
   publisher: "Vyntra Orbit",
+  category: "technology",
 
-  /* Open Graph — para compartir en redes sociales */
+  /* Open Graph: la tarjeta que sale al compartir el link (la imagen la genera app/opengraph-image.jsx) */
   openGraph: {
     type: "website",
     locale: "es_CO",
     alternateLocale: "en_US",
     url: BASE_URL,
     siteName: "Vyntra Orbit",
-    title: "Vyntra Orbit — Full-Stack Developer Studio",
-    description:
-      "Estudio de desarrollo digital en Colombia. Plataformas web, SaaS y automatización. React · Node.js · MySQL.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Vyntra Orbit — Full-Stack Developer Studio",
-      },
-    ],
+    title: TITLE,
+    description: DESCRIPTION,
   },
 
-  /* Twitter/X card */
   twitter: {
     card: "summary_large_image",
-    title: "Vyntra Orbit — Full-Stack Developer Studio",
-    description:
-      "Estudio de desarrollo digital en Colombia. Plataformas web, SaaS y automatización.",
-    images: ["/og-image.png"],
+    title: TITLE,
+    description: DESCRIPTION,
     creator: "@vyntra_orbit",
   },
 
-  /* Robots — decirle a Google que indexe */
   robots: {
     index: true,
     follow: true,
@@ -84,11 +76,49 @@ export const metadata = {
     },
   },
 
-  /* Canonical URL */
   alternates: {
-    canonical: BASE_URL,
+    canonical: "/",
   },
+};
 
+// Datos estructurados: qué es el negocio, dónde está y qué vende (Google los usa para entender el sitio).
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${BASE_URL}/#negocio`,
+      name: "Vyntra Orbit",
+      description: DESCRIPTION,
+      url: BASE_URL,
+      logo: `${BASE_URL}/assets/vyntra-icon.png`,
+      image: `${BASE_URL}/opengraph-image`,
+      telephone: "+57 317 768 6358",
+      email: "liu.galax.dev.ops@gmail.com",
+      priceRange: "$$",
+      founder: { "@type": "Person", name: "Mauricio Rodríguez", jobTitle: "Fundador" },
+      address: { "@type": "PostalAddress", addressCountry: "CO" },
+      areaServed: ["Colombia", "México", "Perú", "Chile", "Ecuador", "Argentina", "Panamá", "Costa Rica", "Guatemala", "República Dominicana", "España"].map((name) => ({ "@type": "Country", name })),
+      sameAs: [
+        "https://www.instagram.com/vyntra_orbit/",
+        "https://github.com/Liuminedes",
+        "https://www.linkedin.com/in/mauricio-rodriguez-lemos-78a33b268/",
+      ],
+      knowsAbout: ["CRM", "Inteligencia artificial", "WhatsApp Business", "Desarrollo de software", "Páginas web"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Productos y servicios",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "Orbix", applicationCategory: "BusinessApplication", url: "https://orbix.vyntraorbit.com", description: "CRM con agente de IA que responde en WhatsApp, Instagram y Messenger, agenda citas y envía links de pago." } },
+          { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "DriveSync", applicationCategory: "BusinessApplication", description: "Vitrina web de vehículos y CRM de interesados para concesionarios." } },
+          { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "SyncDealer", applicationCategory: "BusinessApplication", description: "Comisiones y nómina de asesores para concesionarios multimarca." } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desarrollo de software a la medida" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Diseño de páginas web y tiendas en línea" } },
+        ],
+      },
+    },
+    { "@type": "WebSite", "@id": `${BASE_URL}/#sitio`, url: BASE_URL, name: "Vyntra Orbit", inLanguage: "es-CO", publisher: { "@id": `${BASE_URL}/#negocio` } },
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -135,41 +165,7 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: "Vyntra Orbit",
-              description:
-                "Estudio de desarrollo digital especializado en plataformas web, productos SaaS y automatización. Colombia.",
-              url: BASE_URL,
-              logo: `${BASE_URL}/assets/vyntra-icon.png`,
-              founder: {
-                "@type": "Person",
-                name: "Mauricio Rodriguez",
-                jobTitle: "Full-Stack Developer",
-              },
-              address: {
-                "@type": "PostalAddress",
-                addressCountry: "CO",
-                addressLocality: "Colombia",
-              },
-              contactPoint: {
-                "@type": "ContactPoint",
-                email: "liu.galax.dev.ops@gmail.com",
-                contactType: "customer service",
-              },
-              sameAs: [
-                "https://www.instagram.com/vyntra_orbit/",
-                "https://github.com/Liuminedes",
-                "https://www.linkedin.com/in/mauricio-rodriguez-lemos-78a33b268/",
-              ],
-              serviceType: [
-                "Web Development",
-                "SaaS Development",
-                "UI/UX Design",
-                "Automation",
-              ],
-            }),
+            __html: JSON.stringify(JSON_LD),
           }}
         />
       </head>
