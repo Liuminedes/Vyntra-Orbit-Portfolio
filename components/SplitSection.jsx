@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import ShotFrame from "@/components/ShotFrame";
+import ShotStage from "@/components/ShotStage";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const SplitSection = ({ 
@@ -56,7 +56,7 @@ const SplitSection = ({
 
           {/* Captura real con marco de ventana */}
           <div className="w-full lg:w-1/2">
-            {image && <ShotFrame {...image} />}
+            {image && <ShotStage {...image} reverse={reverse} />}
           </div>
 
         </div>

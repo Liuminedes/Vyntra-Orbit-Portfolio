@@ -7,9 +7,22 @@ import Image from "next/image";
 import MobileProjectCard from "@/components/MobileProjectCard";
 import Reveal from "@/components/Reveal";
 import ProductScene, { hasScene } from "@/components/ProductScene";
+import ShotStage from "@/components/ShotStage";
 
 // Orden de la página: Orbix primero, luego los productos con landing propia y después el resto.
 const FEATURED = ["Orbix", "Revvo", "SyncDealer", "Emissary"];
+
+// Capturas reales de cada demo, con notas que solo describen lo que se ve en la imagen.
+const INSIDE = {
+  Orbix: { color: "#8B5CF6", h: 1478, es: ["Del chat al pago, etapa por etapa", "Cada cliente en la etapa en la que va"], en: ["From chat to payment, stage by stage", "Every customer in their current stage"],
+    line: { es: "Cada conversación avanza sola por el embudo hasta el pago, y ves en qué va cada cliente.", en: "Each conversation moves through the funnel to payment, and you see where every customer stands." } },
+  Revvo: { color: "#FB923C", h: 1438, es: ["Filtros por marca, tipo y transmisión", "Tu vitrina en línea para compartir"], en: ["Filters by make, type and transmission", "Your online showroom to share"],
+    line: { es: "El catálogo público que tus clientes ven y que se actualiza con tu inventario.", en: "The public catalog your customers see, updated with your inventory." } },
+  SyncDealer: { color: "#34D399", h: 1438, es: ["La comisión de cada asesor, calculada", "Por revisar, aprobada, validada o rechazada"], en: ["Each advisor's commission, calculated", "To review, approved, validated or rejected"],
+    line: { es: "Registras las ventas y SyncDealer calcula la comisión de cada asesor.", en: "You log the sales and SyncDealer calculates each advisor's commission." } },
+  Emissary: { color: "#A78BFA", h: 1438, es: ["Ves quién pide hablar con un asesor", "Tomas el control cuando quieras"], en: ["See who asks for a person", "Take over whenever you want"],
+    line: { es: "Tus conversaciones de WhatsApp en un solo lugar, con el bot atendiendo por ti.", en: "Your WhatsApp conversations in one place, with the bot answering for you." } },
+};
 
 function ProjectCard({ project, lang, t, onExpand }) {
   return (
@@ -186,6 +199,38 @@ export default function Work() {
               <ProductCard project={project} lang={lang} t={t} onExpand={setActiveDemo} />
             </Reveal>
           ))}
+        </div>
+
+        <Reveal className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold font-syne text-white">
+            {lang === "en" ? "What they look like inside" : "Así se ven por dentro"}
+          </h2>
+          <p className="text-white/50 mt-3">{lang === "en" ? "Real screenshots of each demo, with test data." : "Capturas reales de cada demo, con datos de prueba."}</p>
+        </Reveal>
+        <div className="flex flex-col gap-20 lg:gap-28 mb-24">
+          {[flagship, ...products].filter(Boolean).map((project, idx) => {
+            const inside = INSIDE[project.category];
+            const reverse = idx % 2 === 1;
+            const ys = [12, 80];
+            return (
+              <div key={project.category} className={`flex flex-col ${reverse ? "lg:flex-row-reverse" : "lg:flex-row"} items-center gap-8 lg:gap-14`}>
+                <div className="w-full lg:w-[38%] space-y-4">
+                  <span className="vo-label" style={{ color: inside.color }}>{project.category}</span>
+                  <p className="text-white/75 text-lg leading-relaxed">{inside.line[lang === "en" ? "en" : "es"]}</p>
+                  {project.live && (
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
+                      {lang === "en" ? "Try the demo" : "Probar la demo"} <FiArrowUpRight />
+                    </a>
+                  )}
+                </div>
+                <div className="w-full lg:w-[62%]">
+                  <ShotStage src={project.image} width={2400} height={inside.h} alt={project.title} color={inside.color} reverse={reverse}
+                    caption={`${project.category} · ${lang === "en" ? "Test data" : "Datos de prueba"}`}
+                    notes={inside[lang === "en" ? "en" : "es"].map((text, i) => ({ text, x: i ? -3 : 40, y: ys[i] }))} />
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <Reveal className="text-center mb-10">
