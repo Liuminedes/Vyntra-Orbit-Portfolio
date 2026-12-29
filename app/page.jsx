@@ -494,7 +494,7 @@ export default function Home() {
             ? "Centraliza toda tu operación en un solo ecosistema digital. Construimos plataformas que gestionan inventarios, ventas, comisiones y relaciones con clientes — adaptadas exactamente a cómo funciona tu negocio."
             : "Centralize your entire operation into a single digital ecosystem. We build platforms that manage inventory, sales, commissions, and client relationships — tailored exactly to how your business works."}
           features={splitFeaturesSaaS}
-          image={{ src: "/assets/work/revvo-inventario.webp", width: 2400, height: 1318, alt: lang === "es" ? "Revvo: inventario de vehículos con su estado, disponible o reservado" : "Revvo: vehicle inventory with each status, available or reserved", caption: lang === "es" ? "Revvo · Inventario · Datos de prueba" : "Revvo · Inventory · Test data" }}
+          image={{ src: "/assets/work/revvo-inventario.webp", width: 2400, height: 1438, alt: lang === "es" ? "Revvo: inventario de vehículos con su estado, disponible o reservado" : "Revvo: vehicle inventory with each status, available or reserved", caption: lang === "es" ? "Revvo · Inventario · Datos de prueba" : "Revvo · Inventory · Test data" }}
           ctaText={lang === "es" ? "Conocer Revvo" : "Discover Revvo"}
           ctaLink="https://revvo.vyntraorbit.com"
         />
