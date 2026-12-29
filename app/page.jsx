@@ -8,7 +8,7 @@ import { GiMapleLeaf } from "react-icons/gi";
 import { useLang } from "@/lib/LangContext";
 import BentoGrid from "@/components/BentoGrid";
 import SplitSection from "@/components/SplitSection";
-import ShotFrame from "@/components/ShotFrame";
+import ProductScene from "@/components/ProductScene";
 import Reveal from "@/components/Reveal";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
 import {
@@ -176,8 +176,8 @@ const ProductsSection = ({ lang }) => {
               </Link>
             </div>
           </div>
-          <a href={ORBIX_URL} target="_blank" rel="noopener" className="block">
-            <ShotFrame src="/assets/work/orbix-clinica.webp" alt={es ? "Orbix para clínicas: citas de hoy, confirmadas, conversaciones de la semana y pacientes en seguimiento" : "Orbix for clinics: today's appointments, confirmations, weekly conversations and patients in follow-up"} width={2400} height={1478} caption={es ? "Orbix · Clínicas · Datos de prueba" : "Orbix · Clinics · Test data"} />
+          <a href={ORBIX_URL} target="_blank" rel="noopener" className="block" aria-label={es ? "Ver Orbix" : "See Orbix"}>
+            <ProductScene name="Orbix" lang={lang} />
           </a>
         </div>
 
@@ -187,6 +187,7 @@ const ProductsSection = ({ lang }) => {
             return (
               <motion.div key={c.name} className="vo-card" whileHover={{ scale: 1.03, y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 style={{ padding: "clamp(22px,2vw,30px)", display: "flex", flexDirection: "column", gap: 16 }}>
+                <ProductScene name={c.name} lang={lang} className="ps-compact -mx-3 -mt-2" />
                 <div className="flex items-center justify-between">
                   {c.appIcon ? (
                     <Image src={c.appIcon} alt="" width={48} height={48} aria-hidden="true" className="rounded-[12px]" />

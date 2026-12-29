@@ -6,12 +6,20 @@ import { useLang } from "@/lib/LangContext";
 import Image from "next/image";
 import MobileProjectCard from "@/components/MobileProjectCard";
 import Reveal from "@/components/Reveal";
+import ProductScene, { hasScene } from "@/components/ProductScene";
+
+// Orden de la página: Orbix primero, luego los productos con landing propia y después el resto.
+const FEATURED = ["Orbix", "Revvo", "SyncDealer", "Emissary"];
 
 function ProjectCard({ project, lang, t, onExpand }) {
   return (
     <div className="group flex flex-col rounded-3xl bg-white/5 border border-white/10 overflow-hidden hover:border-accent/50 transition-colors duration-500 relative">
       <div className="relative aspect-video w-full overflow-hidden bg-black">
-        {project.image ? (
+        {hasScene(project.category) ? (
+          <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_60%,rgba(139,92,246,0.12),transparent_70%)]">
+            <ProductScene name={project.category} lang={lang} className="max-w-[78%]" />
+          </div>
+        ) : project.image ? (
           <>
             <Image
               src={project.image}
@@ -88,9 +96,68 @@ function ProjectCard({ project, lang, t, onExpand }) {
   );
 }
 
+function Actions({ project, lang, onExpand, short }) {
+  return (
+    <div className="flex flex-wrap gap-3">
+      {project.live && (
+        <a href={project.live} target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-accent hover:bg-accent/90 text-white rounded-full text-sm font-semibold flex items-center gap-2 transition-all">
+          {short ? `${lang === "es" ? "Ver" : "See"} ${project.category}` : lang === "es" ? `Ver ${project.category} y su demo` : `See ${project.category} and its demo`} <FiArrowUpRight />
+        </a>
+      )}
+      {project.image && (
+        <button onClick={() => onExpand(project)} className="px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full text-sm font-semibold flex items-center gap-2 transition-all">
+          <FiMaximize2 /> {short ? (lang === "es" ? "Captura" : "Screenshot") : lang === "es" ? "Ver captura real" : "See real screenshot"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+const Stack = ({ stack }) => (
+  <div className="flex flex-wrap gap-2">
+    {stack.map((tech) => (
+      <span key={tech} className="px-2.5 py-1 text-[10px] font-mono rounded-full bg-white/5 text-white/50 border border-white/5">{tech}</span>
+    ))}
+  </div>
+);
+
+/* Orbix: bloque grande con su escena */
+function FlagshipCard({ project, lang, t, onExpand }) {
+  return (
+    <div className="vo-surface grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6 lg:gap-10 items-center overflow-hidden" style={{ padding: "clamp(22px,3.5vw,48px)" }}>
+      <ProductScene name={project.category} lang={lang} />
+      <div className="flex flex-col gap-5">
+        <span className="vo-label" style={{ color: "#22d3ee" }}>{lang === "es" ? "Producto estrella" : "Flagship product"} · {t.work.completed}</span>
+        <h3 className="font-syne text-3xl md:text-4xl font-bold text-white leading-tight">{project.title}</h3>
+        <p className="text-white/60 leading-relaxed">{project.description}</p>
+        <Stack stack={project.stack} />
+        <Actions project={project} lang={lang} onExpand={onExpand} />
+      </div>
+    </div>
+  );
+}
+
+/* Revvo, SyncDealer y Emissary: tarjeta con escena arriba */
+function ProductCard({ project, lang, t, onExpand }) {
+  return (
+    <div className="vo-card h-full flex flex-col gap-5" style={{ padding: "clamp(20px,2vw,28px)" }}>
+      <ProductScene name={project.category} lang={lang} className="ps-compact" />
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-syne text-xl font-bold text-white leading-snug">{project.title}</h3>
+        <span className="shrink-0 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-500 text-[10px] font-mono uppercase tracking-wider">{t.work.completed}</span>
+      </div>
+      <p className="text-white/60 text-sm leading-relaxed flex-1">{project.description}</p>
+      <Stack stack={project.stack} />
+      <Actions project={project} lang={lang} onExpand={onExpand} short />
+    </div>
+  );
+}
+
 export default function Work() {
   const { t, lang } = useLang();
   const projects = t.work.projects;
+  const [flagship, ...products] = FEATURED.map((name) => projects.find((p) => p.category === name)).filter(Boolean);
+  const rest = projects.filter((p) => !FEATURED.includes(p.category));
   const [activeDemo, setActiveDemo] = useState(null);
 
   return (
@@ -107,8 +174,27 @@ export default function Work() {
           </h2>
         </Reveal>
 
+        {flagship && (
+          <Reveal className="mb-8">
+            <FlagshipCard project={flagship} lang={lang} t={t} onExpand={setActiveDemo} />
+          </Reveal>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-20">
+          {products.map((project, idx) => (
+            <Reveal key={project.category} delay={idx * 0.08}>
+              <ProductCard project={project} lang={lang} t={t} onExpand={setActiveDemo} />
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold font-syne text-white">
+            {lang === "en" ? "More projects" : "Más proyectos"}
+          </h2>
+        </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {projects.map((project, idx) => (
+          {rest.map((project, idx) => (
             <Reveal key={project.category + idx} delay={(idx % 3) * 0.08}>
               <ProjectCard project={project} lang={lang} t={t} onExpand={setActiveDemo} />
             </Reveal>
