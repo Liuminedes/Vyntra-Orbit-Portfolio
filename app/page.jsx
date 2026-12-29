@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { FiArrowRight, FiPhone, FiRefreshCw } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { GiMapleLeaf } from "react-icons/gi";
-import { FaHandHoldingDollar } from "react-icons/fa6";
 import { useLang } from "@/lib/LangContext";
 import BentoGrid from "@/components/BentoGrid";
 import SplitSection from "@/components/SplitSection";
@@ -126,9 +125,9 @@ const ProductsSection = ({ lang }) => {
     { name: "Revvo", appIcon: "/assets/revvo-icon.png", color: "#FB923C", ready: true, url: "https://revvo.vyntraorbit.com",
       line: es ? "Vitrina web de vehículos, inventario con estados y CRM de interesados para concesionarios y compraventas." : "Vehicle web showroom, inventory with statuses and a lead CRM for dealerships.",
       focus: es ? "Concesionarios" : "Car dealerships" },
-    { name: "SyncDealer", icon: FaHandHoldingDollar, color: "#C4B5FD", ready: true,
+    { name: "SyncDealer", appIcon: "/assets/syncdealer-icon.png", color: "#34D399", ready: true, url: "https://syncdealer.vyntraorbit.com",
       line: es ? "Comisiones y nómina de asesores: registra cada venta, calcula las comisiones solas y genera los recibos en PDF." : "Advisor commissions and payroll: logs every sale, calculates commissions and generates PDF payslips.",
-      focus: es ? "Concesionarios multimarca" : "Multi-brand dealerships" },
+      focus: es ? "Equipos comerciales" : "Sales teams" },
     { name: "IvyOS", icon: GiMapleLeaf, color: "#4ADE80", ready: false,
       line: es ? "Inventario y punto de venta para negocios físicos: stock, caja, turnos y proveedores en un solo lugar." : "Inventory and point of sale for physical businesses: stock, register, shifts and suppliers in one place.",
       focus: es ? "Tiendas y negocios físicos" : "Stores and physical businesses" },
