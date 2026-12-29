@@ -8,7 +8,7 @@ import { GiMapleLeaf } from "react-icons/gi";
 import { useLang } from "@/lib/LangContext";
 import BentoGrid from "@/components/BentoGrid";
 import SplitSection from "@/components/SplitSection";
-import ProductScene from "@/components/ProductScene";
+import ProductSceneGL from "@/components/ProductSceneGL";
 import PlanetGL from "@/components/PlanetGL";
 import Reveal from "@/components/Reveal";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
@@ -149,7 +149,7 @@ const ProductsSection = ({ lang }) => {
             </div>
           </div>
           <a href={ORBIX_URL} target="_blank" rel="noopener" className="block" aria-label={es ? "Ver Orbix" : "See Orbix"}>
-            <ProductScene name="Orbix" lang={lang} />
+            <ProductSceneGL name="Orbix" lang={lang} />
           </a>
         </div>
 
@@ -159,7 +159,7 @@ const ProductsSection = ({ lang }) => {
             return (
               <motion.div key={c.name} className="vo-card" whileHover={{ scale: 1.03, y: -5 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 style={{ padding: "clamp(22px,2vw,30px)", display: "flex", flexDirection: "column", gap: 16 }}>
-                <ProductScene name={c.name} lang={lang} className="ps-compact -mx-3 -mt-2" />
+                <ProductSceneGL name={c.name} lang={lang} className="ps-compact -mx-3 -mt-2" />
                 <div className="flex items-center justify-between">
                   {c.appIcon ? (
                     <Image src={c.appIcon} alt="" width={48} height={48} aria-hidden="true" className="rounded-[12px]" />

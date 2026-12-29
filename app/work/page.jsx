@@ -6,7 +6,8 @@ import { useLang } from "@/lib/LangContext";
 import Image from "next/image";
 import MobileProjectCard from "@/components/MobileProjectCard";
 import Reveal from "@/components/Reveal";
-import ProductScene, { hasScene } from "@/components/ProductScene";
+import { hasScene } from "@/components/ProductScene";
+import ProductSceneGL from "@/components/ProductSceneGL";
 import ShotStage from "@/components/ShotStage";
 
 // Orden de la página: Orbix primero, luego los productos con landing propia y después el resto.
@@ -30,7 +31,7 @@ function ProjectCard({ project, lang, t, onExpand }) {
       <div className="relative aspect-video w-full overflow-hidden bg-black">
         {hasScene(project.category) ? (
           <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_60%,rgba(139,92,246,0.12),transparent_70%)]">
-            <ProductScene name={project.category} lang={lang} className="max-w-[78%]" />
+            <ProductSceneGL name={project.category} lang={lang} className="max-w-[78%]" />
           </div>
         ) : project.image ? (
           <>
@@ -138,7 +139,7 @@ const Stack = ({ stack }) => (
 function FlagshipCard({ project, lang, t, onExpand }) {
   return (
     <div className="vo-surface grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6 lg:gap-10 items-center overflow-hidden" style={{ padding: "clamp(22px,3.5vw,48px)" }}>
-      <ProductScene name={project.category} lang={lang} />
+      <ProductSceneGL name={project.category} lang={lang} />
       <div className="flex flex-col gap-5">
         <span className="vo-label" style={{ color: "#22d3ee" }}>{lang === "es" ? "Producto estrella" : "Flagship product"} · {t.work.completed}</span>
         <h3 className="font-syne text-3xl md:text-4xl font-bold text-white leading-tight">{project.title}</h3>
@@ -154,7 +155,7 @@ function FlagshipCard({ project, lang, t, onExpand }) {
 function ProductCard({ project, lang, t, onExpand }) {
   return (
     <div className="vo-card h-full flex flex-col gap-5" style={{ padding: "clamp(20px,2vw,28px)" }}>
-      <ProductScene name={project.category} lang={lang} className="ps-compact" />
+      <ProductSceneGL name={project.category} lang={lang} className="ps-compact" />
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-syne text-xl font-bold text-white leading-snug">{project.title}</h3>
         <span className="shrink-0 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-500 text-[10px] font-mono uppercase tracking-wider">{t.work.completed}</span>
