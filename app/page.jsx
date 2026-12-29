@@ -128,12 +128,12 @@ const ProductsSection = ({ lang }) => {
     { name: "SyncDealer", appIcon: "/assets/syncdealer-icon.png", color: "#34D399", ready: true, url: "https://syncdealer.vyntraorbit.com",
       line: es ? "Comisiones y nómina de asesores: registra cada venta, calcula las comisiones solas y genera los recibos en PDF." : "Advisor commissions and payroll: logs every sale, calculates commissions and generates PDF payslips.",
       focus: es ? "Equipos comerciales" : "Sales teams" },
+    { name: "Emissary", appIcon: "/assets/emissary-icon.png", color: "#A78BFA", ready: true, url: "https://emissary.vyntraorbit.com",
+      line: es ? "Una versión más ligera de Orbix para uso personal y pequeños emprendimientos: tu WhatsApp responde con el menú que tú armas, muestra tu catálogo y anota cada contacto." : "A lighter Orbix for personal use and small businesses: your WhatsApp replies with the menu you build, shows your catalog and logs every contact.",
+      focus: es ? "Emprendedores y uso personal" : "Entrepreneurs & personal use" },
     { name: "IvyOS", icon: GiMapleLeaf, color: "#4ADE80", ready: false,
       line: es ? "Inventario y punto de venta para negocios físicos: stock, caja, turnos y proveedores en un solo lugar." : "Inventory and point of sale for physical businesses: stock, register, shifts and suppliers in one place.",
       focus: es ? "Tiendas y negocios físicos" : "Stores and physical businesses" },
-    { name: "Emissary", icon: FaWhatsapp, color: "#25D366", ready: false,
-      line: es ? "Una versión más ligera de Orbix para uso personal y pequeños emprendimientos: respuestas automáticas en WhatsApp, bots y catálogo por chat." : "A lighter Orbix for personal use and small entrepreneurs: automatic WhatsApp replies, bots and chat catalog.",
-      focus: es ? "Emprendedores y uso personal" : "Entrepreneurs & personal use" },
   ];
   const orbixPoints = es
     ? ["Responde en segundos, también de noche y los fines de semana", "Agenda citas, cotiza y envía links de pago", "Tu equipo toma el chat cuando quiera", "Seguimiento de cada cliente, de qué anuncio llegó y en qué va"]
